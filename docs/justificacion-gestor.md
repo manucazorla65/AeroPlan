@@ -7,15 +7,13 @@ Go incluye su propio gestor de dependencias, los módulos `go mod`, desde la ver
 
 Antes de buscar herramientas, he fijado los criterios para elegir el gestor de tareas.
 
-El primero son los estándares del lenguaje. Go no define ningún gestor de tareas estándar; lo que sí es estándar son las órdenes de su propia herramienta (`go build`, `go test`, `gofmt`...), así que cualquier gestor de tareas se limitará a lanzar esas órdenes. Por eso, el resto de criterios son medidas objetivas sobre el propio proyecto:
+El primero son los estándares del lenguaje. Go no define ningún gestor de tareas estándar; lo que sí es estándar son las órdenes de su propia herramienta (`go build`, `go test`, `gofmt`...), así que cualquier gestor de tareas se limitará a lanzar esas órdenes.
 
-- Tiempo necesario para ejecutar la tarea `check`.
-- Sobrecarga que añade la herramienta respecto a ejecutar directamente la orden de `check`.
-- Tamaño de la herramienta instalada.
-- Software adicional que hay que instalar para poder usarla.
-- Dependencias que añade al proyecto.
-- Número de líneas necesarias para definir la tarea `check`.
-- Mantenimiento: fecha del último commit o versión publicada.
+A partir de ahí, solo tengo en cuenta criterios que afectan al proyecto y que se pueden medir:
+
+- Sobrecarga al ejecutar las tareas: las tareas se van a ejecutar continuamente, tanto durante el desarrollo como en la integración continua, así que el gestor no debe añadir tiempo a las órdenes que lanza.
+- Tiempo de instalación en un entorno limpio: a partir de los objetivos 5 y 6 el proyecto se ejecutará en contenedores y en integración continua, donde la herramienta tendrá que estar disponible cada vez que se cree el entorno.
+- Mantenimiento: una herramienta que no se mantiene aumenta la deuda técnica, porque más adelante habría que sustituirla.
 
 ## Alternativas consideradas
 
