@@ -80,3 +80,13 @@ Las pruebas se hacen en una copia del repositorio, para no añadir al proyecto f
 ![Sobrecarga de goyek](../img/automatizacion/goyek.png)
 
 ![Instalación de goyek](../img/automatizacion/goyek-instalacion.png)
+
+## Elección final
+
+Después de realizar todas las mediciones, he elegido GNU Make como gestor de tareas para AeroPlan:
+
+- Sobrecarga: es la que menos tiempo añade a la orden, 4,1 ms, frente a 5,6 ms de xc, 6,9 ms de Robo y 56,0 ms de goyek. La diferencia con xc y Robo es pequeña, pero Make ha sido la más rápida.
+- Instalación: no hay que instalarlo, porque ya viene en la imagen oficial de Go, mientras que goyek, Robo y xc añaden unos 3,2 s, 5,6 s y 6,5 s cada vez que se crea un entorno nuevo.
+- Mantenimiento: su última versión es de febrero de 2023, más antigua que las de xc y goyek, así que en este criterio no es la mejor opción. Robo, en cambio, no tiene cambios desde octubre de 2022, lo que aumentaría la deuda técnica del proyecto.
+
+Make es la mejor opción en dos de los tres criterios, y precisamente en los dos que afectan a cada ejecución del proyecto, tanto en desarrollo como en contenedores e integración continua.
