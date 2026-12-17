@@ -4,3 +4,4 @@ entidad: internal/aeroplan/plan_de_vuelo.go
 automatizar:
   fichero: Makefile
   orden: make
+test: internal/aeroplan/localizacion_test.go
