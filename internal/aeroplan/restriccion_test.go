@@ -46,6 +46,7 @@ func TestAlturaLibre(t *testing.T) {
 		"en el aeródromo de Armilla no hay altura libre":                     {0, 900, "M", "AGL", 0},
 		"en una RVF en pies no hay altura libre":                             {0, 3000, "FT", "AGL", 0},
 		"en LER71A, referida al nivel del mar, se cuenta desde el suelo":     {305, 3048, "M", "AMSL", 0},
+		"en la zona urbana NPDRID, sin unidad, se toma en metros":            {0, 900, "", "AGL", 0},
 	}
 	for nombre, caso := range casos {
 		t.Run(nombre, func(t *testing.T) {
