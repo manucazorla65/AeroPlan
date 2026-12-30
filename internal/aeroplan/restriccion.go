@@ -22,6 +22,7 @@ const (
 const (
 	unidadENAIREMetros          = "M"
 	unidadENAIREPies            = "FT"
+	unidadENAIRESinUnidad       = ""
 	referenciaENAIRENivelDelMar = "AMSL"
 	metrosPorPie                = 0.3048
 )
@@ -74,7 +75,7 @@ func tipoRestriccionDeENAIRE(tipo, propiedadesExtendidas string) (TipoRestriccio
 func newRestriccion(tipo TipoRestriccion, inferior, superior float64, unidad, referenciaInferior string) (Restriccion, error) {
 	var metrosPorUnidad float64
 	switch unidad {
-	case unidadENAIREMetros:
+	case unidadENAIREMetros, unidadENAIRESinUnidad:
 		metrosPorUnidad = 1
 	case unidadENAIREPies:
 		metrosPorUnidad = metrosPorPie
