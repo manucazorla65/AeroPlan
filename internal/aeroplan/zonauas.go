@@ -14,12 +14,15 @@ func (e *AnilloSinAreaError) Error() string {
 
 type ZonaUAS struct {
 	restriccion Restriccion
-	geometria   []Localizacion
+	contorno    []Localizacion
+	huecos      [][]Localizacion
 }
 
-func newZonaUAS(restriccion Restriccion, geometria []Localizacion) (ZonaUAS, error) {
-	if len(geometria) < puntosMinimosDeUnAnillo {
-		return ZonaUAS{}, &AnilloSinAreaError{Puntos: len(geometria)}
+func newZonaUAS(restriccion Restriccion, contorno []Localizacion, huecos ...[]Localizacion) (ZonaUAS, error) {
+	for _, anillo := range append([][]Localizacion{contorno}, huecos...) {
+		if len(anillo) < puntosMinimosDeUnAnillo {
+			return ZonaUAS{}, &AnilloSinAreaError{Puntos: len(anillo)}
+		}
 	}
-	return ZonaUAS{restriccion: restriccion, geometria: geometria}, nil
+	return ZonaUAS{restriccion: restriccion, contorno: contorno, huecos: huecos}, nil
 }
