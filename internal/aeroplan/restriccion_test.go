@@ -79,3 +79,31 @@ func TestRestriccionConAlturasImposibles(t *testing.T) {
 		})
 	}
 }
+
+func TestRestriccionMasRestrictiva(t *testing.T) {
+	t.Parallel()
+	cofrentes, errCofrentes := newRestriccion(RestriccionProhibida, 0, 5243, "M", "AGL")
+	armilla, errArmilla := newRestriccion(RestriccionRequiereAutorizacion, 0, 900, "M", "AGL")
+	ctrGranada, errCTR := newRestriccion(RestriccionRequiereAutorizacion, 60, 305, "M", "AGL")
+	viaDeADIF, errADIF := newRestriccion(RestriccionCondicionada, 0, 120, "M", "AGL")
+	if err := errors.Join(errCofrentes, errArmilla, errCTR, errADIF); err != nil {
+		t.Fatalf("las restricciones reales de ENAIRE tendrían que ser válidas: %v", err)
+	}
+	casos := map[string]struct {
+		una, otra Restriccion
+		esperado  bool
+	}{
+		"una zona prohibida lo es más que una que requiere autorización": {cofrentes, armilla, true},
+		"requerir autorización lo es más que estar condicionada":         {ctrGranada, viaDeADIF, true},
+		"con el mismo tipo lo es más la que deja menos altura libre":     {armilla, ctrGranada, true},
+		"con el mismo tipo no lo es la que deja más altura libre":        {ctrGranada, armilla, false},
+	}
+	for nombre, caso := range casos {
+		t.Run(nombre, func(t *testing.T) {
+			t.Parallel()
+			if caso.una.masRestrictivaQue(caso.otra) != caso.esperado {
+				t.Errorf("se esperaba %v", caso.esperado)
+			}
+		})
+	}
+}
