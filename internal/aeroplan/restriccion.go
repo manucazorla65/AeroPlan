@@ -95,3 +95,10 @@ func newRestriccion(tipo TipoRestriccion, inferior, superior float64, unidad, re
 func (r Restriccion) alturaLibre() float64 {
 	return min(r.alturaInferior, AlturaMaximaLegal)
 }
+
+func (r Restriccion) masRestrictivaQue(otra Restriccion) bool {
+	if r.tipo != otra.tipo {
+		return r.tipo == RestriccionProhibida || (r.tipo == RestriccionRequiereAutorizacion && otra.tipo == RestriccionCondicionada)
+	}
+	return r.alturaLibre() < otra.alturaLibre()
+}
