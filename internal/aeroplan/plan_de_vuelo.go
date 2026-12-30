@@ -99,3 +99,14 @@ func newZonaUASDeENAIRE(datos []byte) (ZonaUAS, error) {
 	}
 	return newZonaUAS(restriccion, anillos[0], anillos[1:]...)
 }
+
+func (p PlanDeVuelo) restriccionEn(punto Localizacion) (Restriccion, bool) {
+	var aplicable Restriccion
+	encontrada := false
+	for _, zona := range p.zonasUAS {
+		if zona.contiene(punto) && (!encontrada || zona.restriccion.masRestrictivaQue(aplicable)) {
+			aplicable, encontrada = zona.restriccion, true
+		}
+	}
+	return aplicable, encontrada
+}
