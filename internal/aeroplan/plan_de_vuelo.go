@@ -110,3 +110,28 @@ func (p PlanDeVuelo) restriccionEn(punto Localizacion) (Restriccion, bool) {
 	}
 	return aplicable, encontrada
 }
+
+type Condiciones struct {
+	SePuedeVolar    bool
+	AlturaLibre     float64
+	NecesitaPermiso bool
+}
+
+func (p PlanDeVuelo) Evaluar(encargo Encargo, licencia Licencia) (Condiciones, error) {
+	categoria, err := licencia.categoria()
+	if err != nil {
+		return Condiciones{}, err
+	}
+	restriccion, encontrada := p.restriccionEn(encargo.localizacion)
+	if !encontrada {
+		return Condiciones{SePuedeVolar: true, AlturaLibre: AlturaMaximaLegal}, nil
+	}
+	alturaLibre := restriccion.alturaLibre()
+	switch restriccion.tipo {
+	case RestriccionProhibida:
+		return Condiciones{SePuedeVolar: alturaLibre > 0, AlturaLibre: alturaLibre}, nil
+	case RestriccionCondicionada:
+		return Condiciones{SePuedeVolar: true, AlturaLibre: alturaLibre, NecesitaPermiso: categoria == CategoriaEspecifica}, nil
+	}
+	return Condiciones{SePuedeVolar: true, AlturaLibre: alturaLibre, NecesitaPermiso: true}, nil
+}
