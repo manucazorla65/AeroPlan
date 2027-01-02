@@ -38,6 +38,9 @@ La información de estas zonas se actualiza periódicamente, por lo que permite 
 - [Zonas geográficas UAS - AESA](https://www.seguridadaerea.gob.es/es/node/1529)
 - [Servicio de datos AIS para zonas geográficas UAS - ENAIRE](https://aip.enaire.es/recursos/descargas/ZGUAS/servAIS_APIDOC.pdf)
 
+## Datos
+- [ENAIRE ZONAS JSON ](datos/enaire/zonas.json) extracto de las [zonas geográficas UAS de ENAIRE](https://aip.enaire.es/recursos/descargas/ZGUAS/), de los ficheros ZGUAS_Aero y ZGUAS_Infraestructuras publicados el 26 de noviembre de 2026. Contiene las zonas de la ciudad de Granada y la zona prohibida de la central nuclear de Cofrentes (Valencia).
+
 ## Planificación
 - [Personas](docs/personas.md)
 - [Jornadas de usuario](docs/user-journeys.md)
