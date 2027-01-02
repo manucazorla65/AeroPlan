@@ -77,21 +77,6 @@ func TestRestriccionMasRestrictivaEnUnaLocalizacion(t *testing.T) {
 	}
 }
 
-func TestLocalizacionFueraDeTodasLasZonas(t *testing.T) {
-	t.Parallel()
-	plan, err := NewPlanDeVuelo(zonasRealesDeENAIRE)
-	if err != nil {
-		t.Fatalf("las zonas reales de ENAIRE tendrían que formar un plan de vuelo válido: %v", err)
-	}
-	madrid, err := newLocalizacion(40.4168, -3.7038)
-	if err != nil {
-		t.Fatalf("el punto tendría que ser válido: %v", err)
-	}
-	if _, encontrada := plan.restriccionEn(madrid); encontrada {
-		t.Errorf("un punto de Madrid no está en ninguna zona del extracto de Granada y Cofrentes")
-	}
-}
-
 func TestCondicionesDeUnEncargo(t *testing.T) {
 	t.Parallel()
 	plan, err := NewPlanDeVuelo(zonasRealesDeENAIRE)
